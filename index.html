@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le QG du BTP</title>
+<meta name="description" content="Le QG du BTP : outils, calculs et astuces pour les pros du bâtiment.">
+<meta name="theme-color" content="#1E2124">
+<link rel="icon" href="media/marque/qgbtp-symbole-1024.png">
+<meta property="og:title" content="Le QG du BTP">
+<meta property="og:description" content="Outils, calculs et astuces pour les pros du bâtiment.">
+<meta property="og:image" content="media/marque/qgbtp-photo-profil-1080.png">
+<style>
+  @font-face { font-family: "Stencil"; src: url("fonts/saira-stencil-one-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("fonts/inter-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Inter"; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  :root { --jaune: #F2B300; --anthracite: #1E2124; --casse: #F5F3EE; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--anthracite); color: var(--casse);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    display: flex; flex-direction: column; min-height: 100%;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 48px 24px; gap: 28px;
+  }
+  .symbole { width: 128px; height: 128px; }
+  h1 { font-family: Stencil, Inter, sans-serif; font-weight: 400; color: var(--jaune);
+       font-size: clamp(44px, 9vw, 88px); line-height: 1; letter-spacing: 0.01em; }
+  p.accroche { font-size: clamp(18px, 2.6vw, 22px); line-height: 1.45; max-width: 34ch; opacity: .92; }
+  p.date { font-family: Stencil, Inter, sans-serif; color: var(--anthracite); background: var(--jaune);
+           padding: 8px 16px; font-size: 20px; letter-spacing: .02em; }
+  nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  nav a { color: var(--casse); text-decoration: none; border: 1.5px solid rgba(245,243,238,.35);
+          padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+  nav a:hover, nav a:focus-visible { border-color: var(--jaune); color: var(--jaune); outline: none; }
+  .bande { height: 22px; background: repeating-linear-gradient(-60deg, var(--jaune) 0 20px, var(--anthracite) 20px 34px); }
+</style>
+</head>
+<body>
+<main>
+  <svg class="symbole" viewBox="0 0 160 160" role="img" aria-label="Le QG du BTP">
+    <rect width="160" height="160" rx="10" fill="#F2B300"/>
+    <text x="80" y="90" font-family="Stencil" font-size="80" fill="#1E2124" text-anchor="middle">QG</text>
+    <rect x="30" y="108" width="100" height="18" fill="#1E2124"/>
+    <polygon points="34,126 43,108 55,108 46,126" fill="#F2B300"/>
+    <polygon points="58,126 67,108 79,108 70,126" fill="#F2B300"/>
+    <polygon points="82,126 91,108 103,108 94,126" fill="#F2B300"/>
+    <polygon points="106,126 115,108 127,108 118,126" fill="#F2B300"/>
+  </svg>
+  <h1>Le QG du BTP</h1>
+  <p class="accroche">Les outils, les calculs et les astuces qui font tourner une boîte du bâtiment. Sans blabla.</p>
+  <p class="date">On démarre le 14 décembre</p>
+  <nav aria-label="Nous suivre">
+    <a href="https://www.instagram.com/leqgdubtp/">Instagram</a>
+    <a href="https://www.tiktok.com/@le.qg.du.btp">TikTok</a>
+    <a href="mailto:contact@qgbtp.fr">contact@qgbtp.fr</a>
+  </nav>
+</main>
+<div class="bande" aria-hidden="true"></div>
+</body>
+</html>
