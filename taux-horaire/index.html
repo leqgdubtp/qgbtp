@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ton vrai taux horaire : le calculateur gratuit | Le QG du BTP</title>
+<meta name="description" content="Calcule en 3 minutes le taux horaire à facturer pour payer tes heures, tes frais et ta marge. Gratuit, pour tous les métiers du bâtiment.">
+<meta name="theme-color" content="#1E2124">
+<link rel="icon" href="../media/marque/qgbtp-symbole-1024.png">
+<meta property="og:title" content="Ton vrai taux horaire : le calculateur gratuit | Le QG du BTP">
+<meta property="og:description" content="Calcule en 3 minutes le taux horaire à facturer pour payer tes heures, tes frais et ta marge. Gratuit, pour tous les métiers du bâtiment.">
+<meta property="og:image" content="https://qgbtp.fr/media/marque/qgbtp-photo-profil-1080.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="sombre entete"><div class="large"><a href="../">Le QG du BTP</a></div></header>
+<main>
+<div class="sombre"><div class="large titre-calc">
+<h1>Ton vrai taux horaire</h1>
+<p>Entre tes chiffres, le résultat se met à jour tout de suite. Compte 3 minutes.</p>
+</div></div>
+<div class="large calc">
+<form id="chiffres" class="plat" autocomplete="off" novalidate>
+<fieldset class="choix"><legend>Tu travailles</legend>
+<label><input type="radio" name="mode" id="m-reel" value="reel" checked><span>Seul, au réel</span></label>
+<label><input type="radio" name="mode" id="m-micro" value="micro"><span>Seul, en micro</span></label>
+<label><input type="radio" name="mode" id="m-equipe" value="equipe"><span>Avec des salariés</span></label>
+</fieldset>
+<div class="champ" data-pour="reel micro"><label for="paie">Ce que tu veux te verser par mois</label>
+<p id="a-paie">Après cotisations, avant impôt sur le revenu.</p>
+<div class="saisie"><input id="paie" inputmode="decimal" aria-describedby="a-paie"><span>€</span></div></div>
+<div class="champ" data-pour="equipe"><label for="nb">Salariés sur les chantiers</label>
+<p id="a-nb">Compte-toi aussi si tu passes tes journées sur les chantiers avec eux.</p>
+<div class="saisie"><input id="nb" inputmode="decimal" aria-describedby="a-nb"><span>pers.</span></div></div>
+<div class="champ" data-pour="equipe"><label for="cout">Coût d'un salarié par an, tout compris</label>
+<p id="a-cout">Brut, charges patronales, congés payés, paniers et trajets.</p>
+<div class="saisie"><input id="cout" inputmode="decimal" aria-describedby="a-cout"><span>€</span></div></div>
+<div class="champ"><label for="heures">Heures vraiment facturées par an<span data-pour="equipe">, par personne</span></label>
+<p id="a-heures">Sans les devis, les trajets, les reprises, les intempéries et les congés.</p>
+<div class="saisie"><input id="heures" inputmode="decimal" aria-describedby="a-heures"><span>h</span></div>
+<p class="alerte" id="al-heures" hidden></p>
+<details><summary>Je ne connais pas mes heures</summary>
+<div class="duo"><div><label for="sem">Semaines travaillées par an</label><div class="saisie"><input id="sem" inputmode="decimal"><span>sem.</span></div></div>
+<div><label for="hsem">Heures facturées par semaine</label><div class="saisie"><input id="hsem" inputmode="decimal"><span>h</span></div></div></div>
+</details></div>
+<div class="champ"><label for="frais">Tes frais par an</label>
+<p id="a-frais"><span data-pour="reel micro">Hors fournitures des chantiers et hors cotisations.</span><span data-pour="equipe">Hors fournitures des chantiers. Ajoute ta paie, cotisations comprises, si tu ne t'es pas compté dans l'équipe.</span></p>
+<div class="saisie"><input id="frais" inputmode="decimal" aria-describedby="a-frais"><span>€</span></div>
+<details><summary>Additionner mes frais un par un</summary>
+<div class="duo" id="postes"></div>
+</details></div>
+<div class="champ"><label for="marge">Ta marge</label>
+<p id="a-marge">Pour les imprévus, les impayés et le matériel à remplacer.</p>
+<div class="saisie"><input id="marge" inputmode="decimal" aria-describedby="a-marge"><span>%</span></div></div>
+<div class="champ"><label for="actuel">Ce que tu factures aujourd'hui, si tu veux comparer</label>
+<div class="saisie"><input id="actuel" inputmode="decimal"><span>€/h</span></div></div>
+<p><button type="button" class="lien" id="raz">Remettre l'exemple</button></p>
+</form>
+<div class="colonne">
+<section id="resultat" aria-labelledby="t-res">
+<h2 id="t-res">Ton taux à facturer</h2>
+<p class="gros"><strong id="taux">–</strong> <span>de l'heure, hors taxes</span></p>
+<p id="seuil"></p>
+<p id="exemple">Pour l'instant, ce sont les chiffres d'un exemple. Remplace-les par les tiens.</p>
+</section>
+<div id="compare" hidden></div>
+<div class="detail"><h2 id="t-det">Où part une heure facturée</h2><div id="lignes"></div>
+<p class="alerte" id="al-micro" hidden></p></div>
+<form id="inscription" action="https://assets.mailerlite.com/jsonp/2891722/forms/208139503953512105/subscribe" method="post">
+<h2>Garde ton résultat</h2>
+<label for="email">Ton adresse e-mail</label>
+<input id="email" type="email" name="fields[email]" autocomplete="email" required>
+<label class="case"><input type="checkbox" id="lettre" name="fields[lettre]" value="oui"><span>Je veux aussi recevoir les conseils et les nouveaux outils du QG du BTP, une fois par mois au plus.</span></label>
+<input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+<button type="submit">Recevoir mon résultat</button>
+<p class="etat" role="status" hidden></p>
+<p class="petit">Tu recevras d'abord un e-mail pour confirmer ton adresse, puis ton résultat. Seuls ton taux et ton seuil sont envoyés, pas le détail de tes chiffres. <a href="../confidentialite/">Ce que nous faisons de ton adresse</a>.</p>
+</form>
+</div>
+</div>
+<section class="large methode">
+<h2>Comment c'est calculé</h2>
+<div class="cas">
+<div><h3>Seul, au réel</h3><p>Ta paie de l'année, plus 50&nbsp;% de cotisations, plus tes frais, divisés par tes heures facturées. Les 50&nbsp;% sont un ordre de grandeur pour un artisan indépendant. Ton comptable a le chiffre exact.</p></div>
+<div><h3>Seul, en micro</h3><p>Ta paie de l'année plus tes frais, divisés par ce qui reste après 22&nbsp;% de cotisations sur le chiffre d'affaires. Les 22&nbsp;% additionnent les cotisations sociales (21,2&nbsp;%), la formation (0,3&nbsp;%) et la taxe de chambre de métiers (0,48&nbsp;%).</p></div>
+<div><h3>Avec des salariés</h3><p>Le coût d'un salarié divisé par ses heures facturées, plus tes frais divisés par les heures de toute l'équipe.</p></div>
+</div>
+<p>La marge s'ajoute à la fin, en pourcentage du coût. Le résultat est une estimation pour préparer tes devis. Il ne remplace pas ton comptable et ne tient compte ni de l'impôt sur le revenu, ni de l'impôt sur les sociétés, ni d'une aide comme l'Acre. Si tu es président de SASU, les cotisations sont plus élevées.</p>
+</section>
+<a class="barre" id="barre" href="#resultat"><span>Ton taux à facturer</span><strong></strong></a>
+</main>
+<script>
+{
+const $ = i => document.getElementById(i);
+// Hypothèses de calcul : à revoir chaque année en janvier.
+const COTIS_REEL = .5, COTIS_MICRO = .22, PLAFOND_MICRO = 83600;
+// Exemples : « plombier à 45 € » (TH1) et carrousel « Ton vrai taux horaire » (P01).
+const EXEMPLES = {
+  reel: { paie: 2500, heures: 1100, sem: 44, hsem: 25, frais: 15500, marge: 15, actuel: 45 },
+  micro: { paie: 2500, heures: 1100, sem: 44, hsem: 25, frais: 9000, marge: 15, actuel: 40 },
+  equipe: { nb: 3, cout: 45000, heures: 1300, sem: 45, hsem: 29, frais: 60000, marge: 15, actuel: 50 },
+};
+const POSTES = ['Véhicules et carburant', 'Outillage', 'Assurances, décennale', 'Comptable, banque', 'Local, stockage', 'Téléphone, logiciels, divers'];
+$('postes').innerHTML = POSTES.map((p, i) => `<div><label for="p${i}">${p}</label><div class="saisie"><input id="p${i}" class="poste" inputmode="decimal"><span>€/an</span></div></div>`).join('');
+
+const CHAMPS = ['paie', 'nb', 'cout', 'heures', 'sem', 'hsem', 'frais', 'marge', 'actuel', ...POSTES.map((_, i) => 'p' + i)];
+const lire = t => { const s = String(t).replace(/[\s\u202f\u00a0€%]/g, '').replace(',', '.'); return /^\d+(\.\d+)?$/.test(s) ? +s : NaN; };
+const joli = n => n.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const euro = n => n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0€';
+const rond = (n, pas) => (Math.round(n / pas) * pas).toLocaleString('fr-FR') + '\u00a0€';
+
+let mode = 'reel', saisies = {}, touche = {};
+try { const s = JSON.parse(localStorage.getItem('taux-horaire')); if (s && EXEMPLES[s.mode]) ({ mode, saisies, touche } = s); } catch {}
+const valeurs = () => saisies[mode] ??= Object.fromEntries(Object.entries(EXEMPLES[mode]).map(([k, v]) => [k, joli(v)]));
+
+function afficher() {
+  const v = valeurs();
+  for (const c of CHAMPS) $(c).value = v[c] ?? '';
+  $('m-' + mode).checked = true;
+  document.querySelectorAll('[data-pour]').forEach(e => e.hidden = !e.dataset.pour.split(' ').includes(mode));
+  calculer();
+}
+
+function resultat() {
+  const v = valeurs(), n = k => lire(v[k] ?? ''), h = n('heures'), frais = n('frais'), m = n('marge') / 100;
+  let parts, total = h;
+  if (mode === 'equipe') {
+    total = h * n('nb');
+    parts = [['Salariés', n('cout') / h], ['Frais', frais / total]];
+  } else {
+    const paie = n('paie') * 12;
+    const cotis = mode === 'reel' ? paie * COTIS_REEL : (paie + frais) / (1 - COTIS_MICRO) * COTIS_MICRO;
+    parts = [['Ta paie', paie / h], ['Cotisations', cotis / h], ['Frais', frais / h]];
+  }
+  const cout = parts.reduce((s, p) => s + p[1], 0), prix = cout * (1 + m);
+  if (!(isFinite(prix) && prix > 0 && total > 0)) return null;
+  return { cout, prix, total, parts: [...parts, ['Marge', cout * m]], actuel: n('actuel'), frais, h };
+}
+
+function comparer(r) {
+  const a = r.actuel;
+  if (!(a > 0)) return '';
+  const tarif = `À ${euro(a)} de l'heure`;
+  if (a >= r.prix - .005) return `<strong>Tu es au bon niveau.</strong> ${tarif}, tu couvres tes coûts et la marge que tu vises.`;
+  if (mode !== 'equipe') {
+    const net = (mode === 'reel' ? (a * r.total - r.frais) / (1 + COTIS_REEL) : a * r.total * (1 - COTIS_MICRO) - r.frais) / 12;
+    if (net <= 0) return `<strong>${tarif}, il ne te reste rien.</strong> Tes frais et tes cotisations prennent tout.`;
+    if (a < r.cout - .005) return `<strong>${tarif}, il te reste environ ${rond(net, 50)} par mois.</strong> Tu vises ${valeurs().paie}\u00a0€, et il n'y a aucune marge pour les imprévus.`;
+  } else if (a < r.cout - .005) return `<strong>${tarif}, tu perds ${euro(r.cout - a)} par heure.</strong> Sur l'année, cela fait environ ${rond((r.cout - a) * r.total, 100)}.`;
+  return `<strong>${tarif}, tu couvres tes coûts, mais ta marge est de ${joli(Math.round((a / r.cout - 1) * 1000) / 10)}\u00a0%.</strong> Il manque ${euro(r.prix - a)} par heure pour atteindre celle que tu vises.`;
+}
+
+function calculer() {
+  const r = resultat();
+  for (const c of CHAMPS) { const t = $(c).value.trim(); $(c).setAttribute('aria-invalid', t !== '' && isNaN(lire(t))); }
+  $('taux').textContent = r ? euro(r.prix) : '–';
+  $('barre').querySelector('strong').textContent = r ? euro(r.prix) : '–';
+  $('seuil').textContent = !r ? 'Il manque un chiffre, ou l\'un d\'eux n\'est pas valable.'
+    : `Ton seuil est à ${euro(r.cout)}. En dessous, ${mode === 'equipe' ? 'tu travailles à perte' : 'tu ne te verses pas la paie que tu vises'}.`;
+  $('exemple').hidden = !!touche[mode];
+  const max = r && Math.max(...r.parts.map(p => p[1]));
+  $('lignes').innerHTML = r ? r.parts.map(([nom, x]) => `<div class="ligne"><span>${nom}</span><b>${euro(x)}</b><i class="${nom === 'Marge' ? 'm' : ''}" style="width:${x / max * 100}%"></i></div>`).join('') : '';
+  const c = r ? comparer(r) : '';
+  $('compare').hidden = !c; $('compare').innerHTML = c;
+  const trop = r && r.h > 1607;
+  $('al-heures').hidden = !trop;
+  if (trop) $('al-heures').textContent = 'C\'est beaucoup. Un salarié à 35 h travaille environ 1 607 h par an, et tout ne se facture pas.';
+  const plafond = mode === 'micro' && r && r.prix * r.total > PLAFOND_MICRO;
+  $('al-micro').hidden = !plafond;
+  if (plafond) $('al-micro').textContent = `À ce taux, ta main-d'œuvre fait environ ${rond(r.prix * r.total, 100)} par an. C'est plus que le plafond de la micro-entreprise pour les prestations (83 600 €).`;
+  return r;
+}
+const garder = () => { try { localStorage.setItem('taux-horaire', JSON.stringify({ mode, saisies, touche })); } catch {} };
+const poser = (id, n) => { $(id).value = valeurs()[id] = joli(n); };
+
+$('chiffres').addEventListener('input', e => {
+  const id = e.target.id;
+  if (e.target.name === 'mode') { mode = e.target.value; afficher(); garder(); return; }
+  valeurs()[id] = e.target.value; touche[mode] = true;
+  if (id === 'sem' || id === 'hsem') { const t = lire($('sem').value) * lire($('hsem').value); if (t > 0) poser('heures', t); }
+  if (e.target.className === 'poste') poser('frais', [...document.querySelectorAll('.poste')].reduce((s, x) => s + (lire(x.value) || 0), 0));
+  calculer(); garder();
+});
+$('chiffres').addEventListener('change', e => {
+  const n = lire(e.target.value);
+  if (e.target.name !== 'mode' && !isNaN(n)) { poser(e.target.id, n); garder(); }
+});
+$('chiffres').addEventListener('submit', e => e.preventDefault());
+$('raz').addEventListener('click', () => { delete saisies[mode]; delete touche[mode]; afficher(); garder(); });
+if (window.IntersectionObserver) new IntersectionObserver(l => $('barre').classList.toggle('cachee', l[0].isIntersecting || l[0].boundingClientRect.top < 0)).observe($('resultat'));
+
+const f = $('inscription'), etat = f.querySelector('.etat'), bouton = f.querySelector('button');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  etat.hidden = false;
+  const r = resultat();
+  if (!r) { etat.textContent = 'Complète d\'abord tes chiffres.'; return; }
+  if (!f.getAttribute('action')) { etat.textContent = 'L\'envoi par e-mail n\'est pas encore branché. Rien n\'a été envoyé.'; return; }
+  bouton.disabled = true;
+  etat.textContent = 'Envoi en cours…';
+  try {
+    const d = new FormData(f);
+    d.append('fields[taux]', euro(r.prix)); d.append('fields[seuil]', euro(r.cout));
+    const j = await (await fetch(f.action, { method: 'POST', body: d })).json();
+    if (!j.success) throw new Error();
+    etat.textContent = 'C\'est noté. Ouvre l\'e-mail que nous venons de t\'envoyer et confirme ton adresse. Pense à regarder dans les indésirables.';
+    $('email').value = '';
+  } catch { etat.textContent = 'L\'envoi n\'est pas passé. Réessaie, ou écris à contact@qgbtp.fr.'; }
+  bouton.disabled = false;
+});
+afficher();
+}
+</script>
+
+<div class="bande" aria-hidden="true"></div>
+<footer class="sombre pied"><div class="large"><nav aria-label="Pied de page">
+<a href="https://www.instagram.com/leqgdubtp/">Instagram</a>
+<a href="https://www.tiktok.com/@le.qg.du.btp">TikTok</a>
+<a href="mailto:contact@qgbtp.fr">contact@qgbtp.fr</a>
+<a href="../mentions-legales/">Mentions légales</a>
+<a href="../confidentialite/">Confidentialité</a>
+</nav></div></footer>
+</body>
+</html>
